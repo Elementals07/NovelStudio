@@ -136,29 +136,29 @@ export function ProgressionPage({ db, novelId }: ProgressionPageProps) {
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-5">
+    <div className="max-w-6xl mx-auto space-y-6">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-editorial text-[28px] font-medium m-0">
-            Progression Systems
+          <h1 className="font-editorial text-[32px] font-semibold text-[var(--text-primary)] m-0 leading-tight">
+            Progression Archive
           </h1>
-          <p className="text-[13px] text-[var(--text-secondary)] m-0 mt-0.5">
+          <p className="text-[15px] text-[var(--text-secondary)] m-0 mt-1">
             Define explicitly ordered tiers, sub-stages, and compare character advancement.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="inline-flex items-center p-0.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)]">
+        <div className="flex items-center gap-2.5">
+          <div className="inline-flex items-center p-1 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)]">
             <button
               type="button"
               onClick={() => {
                 playTap();
                 setTab('systems');
               }}
-              className={`h-7 px-3.5 rounded-full text-[12px] font-medium cursor-pointer transition-colors ${
+              className={`h-8 px-4 rounded-full text-[13px] font-semibold cursor-pointer transition-colors ${
                 tab === 'systems'
-                  ? 'bg-[var(--accent-subtle)] text-[var(--text-primary)]'
+                  ? 'bg-[var(--accent-primary)] text-white shadow-2xs'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
@@ -170,9 +170,9 @@ export function ProgressionPage({ db, novelId }: ProgressionPageProps) {
                 playTap();
                 setTab('comparison');
               }}
-              className={`h-7 px-3.5 rounded-full text-[12px] font-medium cursor-pointer transition-colors ${
+              className={`h-8 px-4 rounded-full text-[13px] font-semibold cursor-pointer transition-colors ${
                 tab === 'comparison'
-                  ? 'bg-[var(--accent-subtle)] text-[var(--text-primary)]'
+                  ? 'bg-[var(--accent-primary)] text-white shadow-2xs'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
@@ -284,7 +284,7 @@ export function ProgressionPage({ db, novelId }: ProgressionPageProps) {
                     No ranks added yet. Add your lowest tier first below.
                   </p>
                 ) : (
-                  <div className="space-y-2">
+                  <div className="relative space-y-3 pl-4 before:content-[''] before:absolute before:left-1.5 before:top-4 before:bottom-4 before:w-0.5 before:bg-[var(--accent-primary)]/25">
                     {ranks.map((rank, index) => (
                       <div
                         key={rank.id}
@@ -292,15 +292,19 @@ export function ProgressionPage({ db, novelId }: ProgressionPageProps) {
                         onDragStart={() => setDragRankId(rank.id)}
                         onDragOver={(e) => e.preventDefault()}
                         onDrop={() => handleDropRank(rank.id)}
-                        className="flex items-start justify-between gap-3 p-3.5 rounded-[12px] border border-[var(--border-default)] bg-[var(--bg-canvas)] hover:border-[var(--border-strong)] transition-colors"
+                        className="relative flex items-start justify-between gap-3 p-4 rounded-[14px] border border-[var(--border-default)] bg-[var(--bg-canvas)] hover:border-[var(--accent-primary)]/50 transition-colors"
                       >
-                        <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                        <span
+                          aria-hidden="true"
+                          className="absolute -left-[15px] top-6 w-2.5 h-2.5 rounded-full bg-[var(--accent-primary)] ring-4 ring-[var(--bg-surface)]"
+                        />
+                        <div className="flex items-start gap-3 min-w-0 flex-1">
                           <GripVertical
-                            size={15}
-                            className="mt-1 text-[var(--text-muted)] cursor-grab shrink-0"
+                            size={16}
+                            className="mt-1.5 text-[var(--text-muted)] cursor-grab shrink-0"
                           />
-                          <div className="min-w-0 flex-1 space-y-1">
-                            <div className="flex flex-wrap items-center gap-2">
+                          <div className="min-w-0 flex-1 space-y-1.5">
+                            <div className="flex flex-wrap items-center gap-2.5">
                               <input
                                 type="number"
                                 value={rank.rankNumber}
@@ -313,27 +317,29 @@ export function ProgressionPage({ db, novelId }: ProgressionPageProps) {
                                     setRevision((r) => r + 1);
                                   }
                                 }}
-                                className="w-14 h-7 px-2 rounded-[6px] border border-[var(--border-default)] bg-[var(--bg-surface)] font-mono text-[12px] text-center"
+                                className="w-14 h-8 px-2 rounded-[8px] border border-[var(--border-strong)] bg-[var(--bg-surface)] font-mono text-[13px] font-semibold text-center"
                                 title="Manual Rank Number"
                               />
-                              <span className="font-editorial text-[16px] font-medium text-[var(--text-primary)]">
+                              <span className="font-editorial text-[19px] font-semibold text-[var(--text-primary)]">
                                 {rank.name}
                               </span>
                             </div>
                             {rank.description && (
-                              <p className="text-[12.5px] text-[var(--text-secondary)] m-0">
+                              <p className="text-[14px] text-[var(--text-secondary)] m-0 leading-relaxed">
                                 {rank.description}
                               </p>
                             )}
                             {(rank.requirements || rank.breakthroughConditions || rank.benefits) && (
-                              <div className="flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-[var(--text-muted)] pt-0.5">
+                              <div className="flex flex-wrap gap-2 pt-1">
                                 {rank.requirements && (
-                                  <span>Req: {rank.requirements}</span>
+                                  <Badge tone="neutral">Req: {rank.requirements}</Badge>
                                 )}
                                 {rank.breakthroughConditions && (
-                                  <span>Breakthrough: {rank.breakthroughConditions}</span>
+                                  <Badge tone="amber">Breakthrough: {rank.breakthroughConditions}</Badge>
                                 )}
-                                {rank.benefits && <span>Benefits: {rank.benefits}</span>}
+                                {rank.benefits && (
+                                  <Badge tone="violet">Benefits: {rank.benefits}</Badge>
+                                )}
                               </div>
                             )}
                           </div>

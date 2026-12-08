@@ -151,7 +151,7 @@ export function AppShell({
       {sidebarOpen && (
         <aside
           aria-label="Primary navigation"
-          className="w-[244px] shrink-0 flex flex-col border-r border-[var(--border-default)] bg-[var(--bg-surface)] select-none"
+          className="w-[254px] shrink-0 flex flex-col border-r border-[var(--border-default)] bg-[var(--bg-surface)] select-none"
         >
           <div className="h-14 px-3.5 flex items-center justify-between border-b border-[var(--border-default)]">
             <button
@@ -203,10 +203,10 @@ export function AppShell({
             </button>
           </div>
 
-          <nav className="flex-1 overflow-y-auto px-2.5 py-2.5 space-y-4">
+          <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-5">
             {NAV_GROUPS.map((group) => (
               <div key={group.title} className="space-y-1">
-                <div className="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                <div className="px-2.5 pb-1 text-[11.5px] font-semibold text-[var(--text-muted)]">
                   {group.title}
                 </div>
                 {group.items.map((item) => {
@@ -216,7 +216,7 @@ export function AppShell({
                       key={item.id}
                       type="button"
                       onClick={() => handleNavClick(item.id)}
-                      className={`group w-full h-9 px-2.5 flex items-center gap-2.5 rounded-[10px] text-[13px] cursor-pointer transition-all duration-150 ${
+                      className={`group w-full h-10 px-2.5 flex items-center gap-2.5 rounded-[10px] text-[14.5px] cursor-pointer transition-all duration-150 ${
                         isActive
                           ? 'bg-[var(--bg-subtle)] text-[var(--text-primary)] font-semibold shadow-2xs border border-[var(--border-strong)]'
                           : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]/70 hover:text-[var(--text-primary)] border border-transparent'

@@ -169,18 +169,18 @@ export function DocumentsPage({ db, novelId }: DocumentsPageProps) {
   }
 
   return (
-    <div className="max-w-6xl mx-auto space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="max-w-7xl mx-auto space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-editorial text-[28px] font-medium m-0">
-            Documents & Notes
+          <h1 className="font-editorial text-[32px] font-semibold text-[var(--text-primary)] m-0 leading-tight">
+            Documents & Writing Desk
           </h1>
-          <p className="text-[13px] text-[var(--text-secondary)] m-0 mt-0.5">
-            Optional manual writing & lore drafts with @mention canonical entity links and automatic backlinks.
+          <p className="text-[15px] text-[var(--text-secondary)] m-0 mt-1">
+            Distraction-free drafts & lore essays with @mention canonical links and automatic backlinks.
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           <Button size="sm" onClick={() => setShowNewFolder(true)}>
             <FolderPlus size={14} />
             New Folder
@@ -192,16 +192,19 @@ export function DocumentsPage({ db, novelId }: DocumentsPageProps) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-[260px_1fr] gap-5 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-6 items-start">
         {/* Left Tree: Folders + Documents */}
-        <div className="border border-[var(--border-default)] rounded-[14px] bg-[var(--bg-surface)] p-3 space-y-3">
+        <div
+          style={{ boxShadow: 'var(--shadow-card)' }}
+          className="border border-[var(--border-default)] rounded-[16px] bg-[var(--bg-surface)] p-3.5 space-y-3"
+        >
           <div className="space-y-1">
             <button
               type="button"
               onClick={() => setSelectedFolderId(null)}
-              className={`w-full text-left px-2.5 py-1.5 rounded-[8px] text-[12.5px] cursor-pointer ${
+              className={`w-full text-left px-3 py-2 rounded-[10px] text-[14px] cursor-pointer transition-colors ${
                 selectedFolderId === null
-                  ? 'bg-[var(--accent-subtle)] text-[var(--text-primary)] font-medium'
+                  ? 'bg-[var(--accent-subtle)] text-[var(--accent-primary)] font-semibold'
                   : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]'
               }`}
             >
@@ -210,12 +213,12 @@ export function DocumentsPage({ db, novelId }: DocumentsPageProps) {
             {renderFolderTree(null)}
           </div>
 
-          <div className="border-t border-[var(--border-default)] pt-2.5 space-y-1">
-            <div className="px-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+          <div className="border-t border-[var(--border-default)] pt-3 space-y-1">
+            <div className="px-2.5 text-[12px] font-semibold text-[var(--text-muted)]">
               Files
             </div>
             {visibleDocs.length === 0 ? (
-              <p className="px-2 text-[12px] text-[var(--text-muted)] m-0">
+              <p className="px-2.5 text-[13px] text-[var(--text-muted)] m-0">
                 No documents in this folder.
               </p>
             ) : (
@@ -224,13 +227,13 @@ export function DocumentsPage({ db, novelId }: DocumentsPageProps) {
                   key={doc.id}
                   type="button"
                   onClick={() => openDoc(doc)}
-                  className={`w-full text-left flex items-center gap-2 px-2.5 py-1.5 rounded-[8px] text-[12.5px] cursor-pointer transition-colors ${
+                  className={`w-full text-left flex items-center gap-2 px-3 py-2 rounded-[10px] text-[14px] cursor-pointer transition-colors ${
                     activeDoc?.id === doc.id
-                      ? 'bg-[var(--accent-subtle)] text-[var(--text-primary)] font-medium'
+                      ? 'bg-[var(--accent-subtle)] text-[var(--accent-primary)] font-semibold'
                       : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]'
                   }`}
                 >
-                  <FileText size={13} className="shrink-0" />
+                  <FileText size={14} className="shrink-0" />
                   <span className="truncate">{doc.title}</span>
                 </button>
               ))
@@ -244,12 +247,12 @@ export function DocumentsPage({ db, novelId }: DocumentsPageProps) {
             title={
               documents.length === 0
                 ? 'No documents yet'
-                : 'Select a document to edit'
+                : 'Select a document to write'
             }
             description="Write scenes, lore essays, or outlines in Markdown. Use @EntityName to link canonical records without duplicating bios."
             action={
               <Button variant="primary" onClick={() => setShowNewDoc(true)}>
-                <Plus size={14} />
+                <Plus size={15} />
                 Create Document
               </Button>
             }
@@ -257,18 +260,19 @@ export function DocumentsPage({ db, novelId }: DocumentsPageProps) {
         ) : (
           <form
             onSubmit={handleSaveDoc}
-            className="border border-[var(--border-default)] rounded-[14px] bg-[var(--bg-surface)] p-5 space-y-4"
+            style={{ boxShadow: 'var(--shadow-card)' }}
+            className="border border-[var(--border-default)] rounded-[18px] bg-[var(--bg-surface)] p-6 md:p-8 space-y-5"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-default)] pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-default)] pb-4">
               <input
                 type="text"
                 value={editTitle}
                 onChange={(e) => setEditTitle(e.target.value)}
-                className="font-editorial text-[22px] font-medium bg-transparent border-none outline-none flex-1 min-w-[200px] text-[var(--text-primary)]"
+                className="font-editorial text-[26px] font-semibold bg-transparent border-none outline-none flex-1 min-w-[220px] text-[var(--text-primary)]"
               />
               <div className="flex items-center gap-2">
                 {savedNote && (
-                  <span className="text-[12px] text-[var(--status-success)]">
+                  <span className="px-3 py-1 rounded-full bg-[rgba(5,150,105,0.12)] text-[12.5px] font-semibold text-[var(--status-success)] animate-pop-in">
                     {savedNote}
                   </span>
                 )}
@@ -319,11 +323,11 @@ export function DocumentsPage({ db, novelId }: DocumentsPageProps) {
             )}
 
             <textarea
-              rows={16}
+              rows={18}
               value={editContent}
               onChange={(e) => setEditContent(e.target.value)}
               placeholder="Write in Markdown... Use @EntityName to create automatic backlinks."
-              className="w-full p-3.5 rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-default)] text-[14px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)]"
+              className="w-full p-5 rounded-[14px] bg-[var(--bg-canvas)] border border-[var(--border-default)] text-[16px] leading-[1.75] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-subtle)] transition-all"
             />
 
             {activeDoc.linkedEntityIds.length > 0 && (

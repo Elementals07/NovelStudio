@@ -70,13 +70,13 @@ export function ForeshadowingPage({ db, novelId }: ForeshadowingPageProps) {
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="max-w-6xl mx-auto space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-editorial text-[28px] font-medium m-0">
+          <h1 className="font-editorial text-[32px] font-semibold text-[var(--text-primary)] m-0 leading-tight">
             Foreshadowing & Setups
           </h1>
-          <p className="text-[13px] text-[var(--text-secondary)] m-0 mt-0.5">
+          <p className="text-[15px] text-[var(--text-secondary)] m-0 mt-1">
             Track planted clues, expected payoffs, linked entities, and unresolved threads.
           </p>
         </div>
@@ -125,78 +125,99 @@ export function ForeshadowingPage({ db, novelId }: ForeshadowingPageProps) {
           }
         />
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          {entries.map((item) => (
-            <div
-              key={item.id}
-              className="border border-[var(--border-default)] rounded-[14px] bg-[var(--bg-surface)] p-4 space-y-2.5"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <h3 className="font-editorial text-[18px] font-medium m-0">
-                    {item.name}
-                  </h3>
-                  {item.setupLocation && (
-                    <p className="text-[11.5px] text-[var(--text-muted)] m-0 mt-0.5">
-                      Setup: {item.setupLocation}
-                    </p>
-                  )}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {entries.map((item, idx) => {
+            const stripeColor =
+              item.status === 'Paid Off'
+                ? 'var(--mod-timeline)'
+                : item.status === 'Planted'
+                  ? 'var(--mod-foreshadowing)'
+                  : item.status === 'Planned'
+                    ? 'var(--mod-planning)'
+                    : 'var(--border-strong)';
+
+            return (
+              <div
+                key={item.id}
+                style={{
+                  boxShadow: 'var(--shadow-card)',
+                  animationDelay: `${idx * 35}ms`,
+                }}
+                className="relative border border-[var(--border-default)] rounded-[16px] bg-[var(--bg-surface)] p-5 pl-6 space-y-3 studio-card-interactive animate-fade-up overflow-hidden"
+              >
+                <span
+                  aria-hidden="true"
+                  style={{ backgroundColor: stripeColor }}
+                  className="absolute left-0 top-0 bottom-0 w-1.5"
+                />
+
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <h3 className="font-editorial text-[21px] font-semibold text-[var(--text-primary)] m-0">
+                      {item.name}
+                    </h3>
+                    {item.setupLocation && (
+                      <p className="text-[12.5px] text-[var(--text-muted)] m-0 mt-0.5">
+                        Setup: {item.setupLocation}
+                      </p>
+                    )}
+                  </div>
+
+                  <div className="flex items-center gap-1.5">
+                    <select
+                      value={item.status}
+                      onChange={(e) => {
+                        updateForeshadowingStatus(db, item.id, e.target.value);
+                        playSave();
+                        setRevision((r) => r + 1);
+                      }}
+                      className="h-8 px-3 rounded-full bg-[var(--bg-canvas)] border border-[var(--border-strong)] text-[12.5px] font-medium"
+                    >
+                      {STATUSES.map((s) => (
+                        <option key={s} value={s}>
+                          {s}
+                        </option>
+                      ))}
+                    </select>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        deleteForeshadowing(db, item.id);
+                        setRevision((r) => r + 1);
+                      }}
+                      className="p-1.5 text-[var(--text-muted)] hover:text-[var(--status-danger)] cursor-pointer"
+                    >
+                      <Trash2 size={14} />
+                    </button>
+                  </div>
                 </div>
 
-                <div className="flex items-center gap-1.5">
-                  <select
-                    value={item.status}
-                    onChange={(e) => {
-                      updateForeshadowingStatus(db, item.id, e.target.value);
-                      playSave();
-                      setRevision((r) => r + 1);
-                    }}
-                    className="h-7 px-2.5 rounded-full bg-[var(--bg-canvas)] border border-[var(--border-default)] text-[11.5px]"
-                  >
-                    {STATUSES.map((s) => (
-                      <option key={s} value={s}>
-                        {s}
-                      </option>
+                {item.initialClue && (
+                  <div className="p-3 rounded-[10px] bg-[var(--bg-canvas)] border border-[var(--border-default)] text-[14px] text-[var(--text-secondary)]">
+                    <span className="font-semibold text-[var(--mod-foreshadowing)]">Clue: </span>
+                    {item.initialClue}
+                  </div>
+                )}
+
+                {item.expectedPayoff && (
+                  <div className="p-3 rounded-[10px] bg-[var(--bg-canvas)] border border-[var(--border-default)] text-[14px] text-[var(--text-secondary)]">
+                    <span className="font-semibold text-[var(--mod-timeline)]">Payoff: </span>
+                    {item.expectedPayoff}
+                  </div>
+                )}
+
+                {item.linkedEntityIds.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 pt-1">
+                    {item.linkedEntityIds.map((eid) => (
+                      <Badge key={eid} tone="violet">
+                        {entityNameById[eid] ?? eid}
+                      </Badge>
                     ))}
-                  </select>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      deleteForeshadowing(db, item.id);
-                      setRevision((r) => r + 1);
-                    }}
-                    className="p-1 text-[var(--text-muted)] hover:text-[var(--status-danger)] cursor-pointer"
-                  >
-                    <Trash2 size={13} />
-                  </button>
-                </div>
+                  </div>
+                )}
               </div>
-
-              {item.initialClue && (
-                <div className="text-[12.5px] text-[var(--text-secondary)]">
-                  <span className="font-medium text-[var(--text-primary)]">Clue: </span>
-                  {item.initialClue}
-                </div>
-              )}
-
-              {item.expectedPayoff && (
-                <div className="text-[12.5px] text-[var(--text-secondary)]">
-                  <span className="font-medium text-[var(--text-primary)]">Payoff: </span>
-                  {item.expectedPayoff}
-                </div>
-              )}
-
-              {item.linkedEntityIds.length > 0 && (
-                <div className="flex flex-wrap gap-1.5 pt-1">
-                  {item.linkedEntityIds.map((eid) => (
-                    <Badge key={eid} tone="accent">
-                      {entityNameById[eid] ?? eid}
-                    </Badge>
-                  ))}
-                </div>
-              )}
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 

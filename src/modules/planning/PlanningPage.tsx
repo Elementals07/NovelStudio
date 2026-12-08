@@ -85,13 +85,13 @@ export function PlanningPage({ db, novelId }: PlanningPageProps) {
   }, [arcs]);
 
   return (
-    <div className="max-w-5xl mx-auto space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="max-w-6xl mx-auto space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-editorial text-[28px] font-medium m-0">
+          <h1 className="font-editorial text-[32px] font-semibold text-[var(--text-primary)] m-0 leading-tight">
             Story Planning & Arcs
           </h1>
-          <p className="text-[13px] text-[var(--text-secondary)] m-0 mt-0.5">
+          <p className="text-[15px] text-[var(--text-secondary)] m-0 mt-1">
             High-level arcs, conflicts, objectives, and consequences—kept separate from manual writing.
           </p>
         </div>
@@ -121,31 +121,59 @@ export function PlanningPage({ db, novelId }: PlanningPageProps) {
           }
         />
       ) : (
-        <div className="space-y-3.5">
-          {arcs.map((arc) => (
-            <div
-              key={arc.id}
-              className="border border-[var(--border-default)] rounded-[14px] bg-[var(--bg-surface)] p-5 space-y-3"
-            >
-              <div className="flex flex-wrap items-start justify-between gap-3">
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h2 className="font-editorial text-[20px] font-medium m-0">
-                      {arc.name}
-                    </h2>
-                    <Badge tone="accent">{arc.status}</Badge>
-                    {arc.parentArcId && arcNameById[arc.parentArcId] && (
-                      <Badge tone="neutral">
-                        Sub-arc of {arcNameById[arc.parentArcId]}
-                      </Badge>
+        <div className="space-y-4">
+          {arcs.map((arc, idx) => {
+            const stripeColor =
+              arc.status === 'Active'
+                ? 'var(--mod-characters)'
+                : arc.status === 'Completed'
+                  ? 'var(--mod-timeline)'
+                  : arc.status === 'Planned'
+                    ? 'var(--mod-planning)'
+                    : 'var(--border-strong)';
+            const statusTone =
+              arc.status === 'Active'
+                ? ('coral' as const)
+                : arc.status === 'Completed'
+                  ? ('mint' as const)
+                  : arc.status === 'Planned'
+                    ? ('amber' as const)
+                    : ('neutral' as const);
+
+            return (
+              <div
+                key={arc.id}
+                style={{
+                  boxShadow: 'var(--shadow-card)',
+                  animationDelay: `${idx * 35}ms`,
+                }}
+                className="relative border border-[var(--border-default)] rounded-[18px] bg-[var(--bg-surface)] p-6 pl-7 space-y-4 studio-card-interactive animate-fade-up overflow-hidden"
+              >
+                <span
+                  aria-hidden="true"
+                  style={{ backgroundColor: stripeColor }}
+                  className="absolute left-0 top-0 bottom-0 w-1.5"
+                />
+
+                <div className="flex flex-wrap items-start justify-between gap-3">
+                  <div className="space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-2.5">
+                      <h2 className="font-editorial text-[23px] font-semibold text-[var(--text-primary)] m-0">
+                        {arc.name}
+                      </h2>
+                      <Badge tone={statusTone}>{arc.status}</Badge>
+                      {arc.parentArcId && arcNameById[arc.parentArcId] && (
+                        <Badge tone="violet">
+                          Sub-arc of {arcNameById[arc.parentArcId]}
+                        </Badge>
+                      )}
+                    </div>
+                    {arc.summary && (
+                      <p className="text-[14.5px] text-[var(--text-secondary)] m-0 leading-relaxed">
+                        {arc.summary}
+                      </p>
                     )}
                   </div>
-                  {arc.summary && (
-                    <p className="text-[13px] text-[var(--text-secondary)] m-0">
-                      {arc.summary}
-                    </p>
-                  )}
-                </div>
 
                 <div className="flex items-center gap-2">
                   <select
@@ -177,43 +205,43 @@ export function PlanningPage({ db, novelId }: PlanningPageProps) {
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[12.5px]">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-[14px]">
                 {arc.centralConflict && (
-                  <div className="p-3 rounded-[10px] bg-[var(--bg-canvas)] border border-[var(--border-default)]">
-                    <div className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                  <div className="p-3.5 rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-default)]">
+                    <div className="text-[12px] font-semibold text-[var(--mod-planning)]">
                       Central Conflict
                     </div>
-                    <p className="m-0 mt-1 text-[var(--text-primary)]">
+                    <p className="m-0 mt-1 text-[var(--text-primary)] leading-relaxed">
                       {arc.centralConflict}
                     </p>
                   </div>
                 )}
                 {arc.mainObjective && (
-                  <div className="p-3 rounded-[10px] bg-[var(--bg-canvas)] border border-[var(--border-default)]">
-                    <div className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                  <div className="p-3.5 rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-default)]">
+                    <div className="text-[12px] font-semibold text-[var(--accent-primary)]">
                       Main Objective
                     </div>
-                    <p className="m-0 mt-1 text-[var(--text-primary)]">
+                    <p className="m-0 mt-1 text-[var(--text-primary)] leading-relaxed">
                       {arc.mainObjective}
                     </p>
                   </div>
                 )}
                 {arc.beginningConditions && (
-                  <div className="p-3 rounded-[10px] bg-[var(--bg-canvas)] border border-[var(--border-default)]">
-                    <div className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                  <div className="p-3.5 rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-default)]">
+                    <div className="text-[12px] font-semibold text-[var(--text-muted)]">
                       Beginning Conditions
                     </div>
-                    <p className="m-0 mt-1 text-[var(--text-primary)]">
+                    <p className="m-0 mt-1 text-[var(--text-primary)] leading-relaxed">
                       {arc.beginningConditions}
                     </p>
                   </div>
                 )}
                 {(arc.expectedOutcome || arc.consequences) && (
-                  <div className="p-3 rounded-[10px] bg-[var(--bg-canvas)] border border-[var(--border-default)]">
-                    <div className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-muted)]">
+                  <div className="p-3.5 rounded-[12px] bg-[var(--bg-canvas)] border border-[var(--border-default)]">
+                    <div className="text-[12px] font-semibold text-[var(--mod-timeline)]">
                       Outcome & Consequences
                     </div>
-                    <p className="m-0 mt-1 text-[var(--text-primary)]">
+                    <p className="m-0 mt-1 text-[var(--text-primary)] leading-relaxed">
                       {[arc.expectedOutcome, arc.consequences].filter(Boolean).join(' · ')}
                     </p>
                   </div>
@@ -229,8 +257,9 @@ export function PlanningPage({ db, novelId }: PlanningPageProps) {
                   ))}
                 </div>
               )}
-            </div>
-          ))}
+              </div>
+            );
+          })}
         </div>
       )}
 

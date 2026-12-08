@@ -161,52 +161,76 @@ export function RelationshipsPage({ db, novelId }: RelationshipsPageProps) {
             position: { x: child.x ?? 0, y: child.y ?? 0 },
             data: {
               label: (
-                <div className="text-left">
-                  <div className="font-editorial text-[14px] font-medium text-[var(--text-primary)] truncate">
+                <div className="text-left space-y-0.5">
+                  <div className="font-editorial text-[16px] font-semibold text-[var(--text-primary)] truncate">
                     {ent.name}
                   </div>
-                  <div className="text-[10.5px] text-[var(--text-muted)] truncate">
-                    {ent.entityTypeName ?? 'Entity'}
+                  <div className="flex items-center gap-1.5 text-[11px] font-medium text-[var(--text-muted)] truncate">
+                    <span
+                      style={{
+                        backgroundColor:
+                          ent.entityTypeId === 'sys-character'
+                            ? 'var(--mod-characters)'
+                            : 'var(--mod-world)',
+                      }}
+                      className="w-1.5 h-1.5 rounded-full shrink-0"
+                    />
+                    <span className="truncate">{ent.entityTypeName ?? 'Entity'}</span>
                   </div>
                 </div>
               ),
             },
             style: {
-              width: 170,
-              padding: '8px 12px',
-              borderRadius: '12px',
+              width: 185,
+              padding: '10px 14px',
+              borderRadius: '14px',
               background: isFocused ? 'var(--accent-subtle)' : 'var(--bg-surface)',
               border: isFocused
-                ? '1.5px solid var(--accent-primary)'
+                ? '2px solid var(--accent-primary)'
                 : '1px solid var(--border-strong)',
-              boxShadow: '0 1px 4px rgba(0,0,0,0.04)',
+              boxShadow: isFocused
+                ? '0 8px 20px rgba(91, 79, 233, 0.22)'
+                : 'var(--shadow-card)',
+              transition: 'all 180ms ease',
             },
           };
         });
 
-        const edges: Edge[] = filteredRelationships.map((rel) => ({
-          id: rel.id,
-          source: rel.sourceEntityId,
-          target: rel.targetEntityId,
-          label: rel.forwardLabel,
-          type: 'smoothstep',
-          markerEnd: rel.isSymmetric
-            ? undefined
-            : { type: MarkerType.ArrowClosed, width: 16, height: 16 },
-          style: {
-            stroke: 'var(--border-strong)',
-            strokeWidth: 1.5,
-          },
-          labelStyle: {
-            fontSize: 11,
-            fill: 'var(--text-secondary)',
-            fontFamily: 'var(--font-sans)',
-          },
-          labelBgStyle: {
-            fill: 'var(--bg-surface)',
-            fillOpacity: 0.9,
-          },
-        }));
+        const edges: Edge[] = filteredRelationships.map((rel) => {
+          const isHighlighted =
+            Boolean(focusEntityId) &&
+            (rel.sourceEntityId === focusEntityId || rel.targetEntityId === focusEntityId);
+          return {
+            id: rel.id,
+            source: rel.sourceEntityId,
+            target: rel.targetEntityId,
+            label: rel.forwardLabel,
+            type: 'smoothstep',
+            animated: isHighlighted,
+            markerEnd: rel.isSymmetric
+              ? undefined
+              : {
+                  type: MarkerType.ArrowClosed,
+                  width: 16,
+                  height: 16,
+                  color: isHighlighted ? 'var(--mod-relationships)' : undefined,
+                },
+            style: {
+              stroke: isHighlighted ? 'var(--mod-relationships)' : 'var(--border-strong)',
+              strokeWidth: isHighlighted ? 2.2 : 1.6,
+            },
+            labelStyle: {
+              fontSize: 12,
+              fontWeight: 600,
+              fill: isHighlighted ? 'var(--mod-relationships)' : 'var(--text-secondary)',
+              fontFamily: 'var(--font-sans)',
+            },
+            labelBgStyle: {
+              fill: 'var(--bg-surface)',
+              fillOpacity: 0.94,
+            },
+          };
+        });
 
         setLayoutNodes(nodes);
         setLayoutEdges(edges);
@@ -267,31 +291,31 @@ export function RelationshipsPage({ db, novelId }: RelationshipsPageProps) {
   return (
     <div className="max-w-6xl mx-auto space-y-5">
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-editorial text-[28px] font-medium m-0">
+          <h1 className="font-editorial text-[32px] font-semibold text-[var(--text-primary)] m-0 leading-tight">
             Relationships & Family Tree
           </h1>
-          <p className="text-[13px] text-[var(--text-secondary)] m-0 mt-0.5">
-            Single-edge directional links with automatic inverse labels and ELK-laid-out graphs.
+          <p className="text-[15px] text-[var(--text-secondary)] m-0 mt-1">
+            Single-edge directional links with automatic inverse labels and interactive graphs.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center p-0.5 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)]">
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="inline-flex items-center p-1 rounded-full border border-[var(--border-default)] bg-[var(--bg-surface)]">
             <button
               type="button"
               onClick={() => {
                 playTap();
                 setTab('graph');
               }}
-              className={`h-7 px-3 rounded-full text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+              className={`h-8 px-3.5 rounded-full text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                 tab === 'graph'
-                  ? 'bg-[var(--accent-subtle)] text-[var(--text-primary)]'
-                  : 'text-[var(--text-secondary)]'
+                  ? 'bg-[var(--accent-primary)] text-white shadow-2xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
-              <Network size={13} />
+              <Network size={14} />
               Graph
             </button>
             <button
@@ -300,13 +324,13 @@ export function RelationshipsPage({ db, novelId }: RelationshipsPageProps) {
                 playTap();
                 setTab('family');
               }}
-              className={`h-7 px-3 rounded-full text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+              className={`h-8 px-3.5 rounded-full text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                 tab === 'family'
-                  ? 'bg-[var(--accent-subtle)] text-[var(--text-primary)]'
-                  : 'text-[var(--text-secondary)]'
+                  ? 'bg-[var(--accent-primary)] text-white shadow-2xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
-              <GitFork size={13} />
+              <GitFork size={14} />
               Family Tree
             </button>
             <button
@@ -315,13 +339,13 @@ export function RelationshipsPage({ db, novelId }: RelationshipsPageProps) {
                 playTap();
                 setTab('list');
               }}
-              className={`h-7 px-3 rounded-full text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+              className={`h-8 px-3.5 rounded-full text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                 tab === 'list'
-                  ? 'bg-[var(--accent-subtle)] text-[var(--text-primary)]'
-                  : 'text-[var(--text-secondary)]'
+                  ? 'bg-[var(--accent-primary)] text-white shadow-2xs'
+                  : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
-              <List size={13} />
+              <List size={14} />
               List
             </button>
           </div>

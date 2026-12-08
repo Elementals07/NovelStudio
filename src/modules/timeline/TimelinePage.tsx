@@ -89,11 +89,13 @@ export function TimelinePage({ db, novelId }: TimelinePageProps) {
   }
 
   return (
-    <div className="max-w-4xl mx-auto space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="max-w-5xl mx-auto space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-editorial text-[28px] font-medium m-0">Timeline</h1>
-          <p className="text-[13px] text-[var(--text-secondary)] m-0 mt-0.5">
+          <h1 className="font-editorial text-[32px] font-semibold text-[var(--text-primary)] m-0 leading-tight">
+            Timeline
+          </h1>
+          <p className="text-[15px] text-[var(--text-secondary)] m-0 mt-1">
             Track eras, exact or approximate dates, linked arcs, and historical consequences.
           </p>
         </div>
@@ -152,28 +154,32 @@ export function TimelinePage({ db, novelId }: TimelinePageProps) {
           }
         />
       ) : (
-        <div className="relative pl-6 border-l-2 border-[var(--border-default)] space-y-4">
-          {filtered.map((ev) => (
+        <div className="relative pl-7 border-l-2 border-[var(--mod-timeline)]/35 space-y-5">
+          {filtered.map((ev, idx) => (
             <div
               key={ev.id}
-              className="relative border border-[var(--border-default)] rounded-[14px] bg-[var(--bg-surface)] p-4 space-y-2"
+              style={{
+                boxShadow: 'var(--shadow-card)',
+                animationDelay: `${idx * 35}ms`,
+              }}
+              className="relative border border-[var(--border-default)] rounded-[16px] bg-[var(--bg-surface)] p-5 space-y-2.5 studio-card-interactive animate-fade-up"
             >
-              <span className="absolute -left-[31px] top-5 w-3 h-3 rounded-full bg-[var(--accent-primary)] border-2 border-[var(--bg-canvas)]" />
+              <span className="absolute -left-[35px] top-6 w-3.5 h-3.5 rounded-full bg-[var(--mod-timeline)] ring-4 ring-[var(--bg-canvas)]" />
 
               <div className="flex flex-wrap items-start justify-between gap-2">
-                <div className="space-y-1">
+                <div className="space-y-1.5">
                   <div className="flex flex-wrap items-center gap-2">
                     {ev.dateLabel && (
-                      <span className="inline-flex items-center gap-1 font-mono text-[11.5px] px-2.5 py-0.5 rounded-full bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
-                        <Clock size={11} />
+                      <span className="inline-flex items-center gap-1.5 font-mono text-[12px] font-semibold px-3 py-1 rounded-full bg-[rgba(5,150,105,0.12)] text-[var(--mod-timeline)]">
+                        <Clock size={12} />
                         {ev.isApproximate ? `~${ev.dateLabel}` : ev.dateLabel}
                       </span>
                     )}
-                    {ev.isApproximate && <Badge tone="warm">Approximate</Badge>}
-                    {ev.arcName && <Badge tone="accent">{ev.arcName}</Badge>}
-                    {ev.locationName && <Badge tone="neutral">{ev.locationName}</Badge>}
+                    {ev.isApproximate && <Badge tone="amber">Approximate</Badge>}
+                    {ev.arcName && <Badge tone="violet">{ev.arcName}</Badge>}
+                    {ev.locationName && <Badge tone="cyan">{ev.locationName}</Badge>}
                   </div>
-                  <h3 className="font-editorial text-[19px] font-medium m-0">
+                  <h3 className="font-editorial text-[21px] font-semibold text-[var(--text-primary)] m-0">
                     {ev.title}
                   </h3>
                 </div>
@@ -184,21 +190,22 @@ export function TimelinePage({ db, novelId }: TimelinePageProps) {
                     deleteTimelineEvent(db, ev.id);
                     setRevision((r) => r + 1);
                   }}
-                  className="text-[var(--text-muted)] hover:text-[var(--status-danger)] p-1 cursor-pointer"
+                  className="text-[var(--text-muted)] hover:text-[var(--status-danger)] p-1.5 cursor-pointer"
                   title="Delete event"
                 >
-                  <Trash2 size={13} />
+                  <Trash2 size={14} />
                 </button>
               </div>
 
               {ev.description && (
-                <p className="text-[13px] text-[var(--text-secondary)] m-0">
+                <p className="text-[14.5px] text-[var(--text-secondary)] m-0 leading-relaxed">
                   {ev.description}
                 </p>
               )}
               {ev.consequences && (
-                <p className="text-[12.5px] text-[var(--text-muted)] m-0">
-                  Consequences: {ev.consequences}
+                <p className="text-[13.5px] text-[var(--text-muted)] m-0">
+                  <span className="font-semibold text-[var(--text-secondary)]">Consequences:</span>{' '}
+                  {ev.consequences}
                 </p>
               )}
 

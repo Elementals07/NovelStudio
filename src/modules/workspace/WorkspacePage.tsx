@@ -207,17 +207,12 @@ export function WorkspacePage({
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] flex flex-col">
       {/* Frosted Creative Studio Top Bar */}
-      <header className="h-15 px-6 md:px-8 flex items-center justify-between border-b border-[var(--border-default)] bg-[var(--bg-frosted)] backdrop-blur-md sticky top-0 z-20">
+      <header className="h-16 px-6 md:px-10 flex items-center justify-between border-b border-[var(--border-default)] bg-[var(--bg-frosted)] backdrop-blur-md sticky top-0 z-20">
         <div className="flex items-center gap-3">
-          <span
-            style={{
-              background: 'linear-gradient(135deg, #7c3aed 0%, #ff5a5f 100%)',
-            }}
-            className="w-8 h-8 rounded-[10px] text-white flex items-center justify-center shadow-[0_4px_12px_rgba(124,58,237,0.28)]"
-          >
-            <BookOpen size={16} strokeWidth={2.2} />
+          <span className="w-9 h-9 rounded-[11px] bg-[var(--accent-primary)] text-white flex items-center justify-center shadow-[var(--shadow-glow)]">
+            <BookOpen size={17} strokeWidth={2.2} />
           </span>
-          <span className="font-editorial text-[22px] font-semibold tracking-tight">
+          <span className="font-editorial text-[24px] font-semibold tracking-tight">
             novelstudio
           </span>
         </div>
@@ -280,22 +275,22 @@ export function WorkspacePage({
         </div>
       </header>
 
-      {/* Prism Storybook Hero */}
+      {/* Bookshelf Hero */}
       <section
         style={{ background: 'var(--bg-hero)' }}
-        className="border-b border-[var(--border-default)] px-6 md:px-8 py-9 md:py-11"
+        className="border-b border-[var(--border-default)] px-6 md:px-10 py-10"
       >
-        <div className="max-w-6xl mx-auto space-y-6">
+        <div className="max-w-7xl mx-auto space-y-6">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="space-y-2.5 max-w-2xl">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--bg-surface)]/80 border border-[var(--border-default)] text-[11.5px] font-semibold text-[var(--accent-primary)] shadow-2xs">
-                <Sparkles size={12} />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--bg-surface)]/90 border border-[var(--border-default)] text-[12.5px] font-semibold text-[var(--accent-primary)] shadow-2xs">
+                <Sparkles size={13} />
                 Creative Worldbuilding Studio
               </div>
-              <h1 className="font-editorial italic text-[36px] md:text-[44px] font-semibold text-[var(--text-primary)] m-0 leading-[1.12]">
+              <h1 className="font-editorial italic text-[38px] md:text-[46px] font-semibold text-[var(--text-primary)] m-0 leading-[1.12]">
                 Every universe begins with a spark.
               </h1>
-              <p className="text-[14.5px] text-[var(--text-secondary)] m-0 max-w-xl leading-relaxed">
+              <p className="text-[15.5px] text-[var(--text-secondary)] m-0 max-w-xl leading-relaxed">
                 Shape unforgettable characters, power systems, kingdoms, and sprawling story
                 arcs—stored privately in your local studio.
               </p>
@@ -392,7 +387,7 @@ export function WorkspacePage({
       </section>
 
       {/* Bookshelf Content */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-6 md:px-8 py-9 animate-fade-up">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-6 md:px-10 py-10 animate-fade-up">
         {filteredNovels.length === 0 && novels.length > 0 ? (
           <EmptyState
             title="No matching stories"
@@ -425,13 +420,8 @@ export function WorkspacePage({
                 }}
                 className="flex flex-col items-center gap-3 group cursor-pointer"
               >
-                <span
-                  style={{
-                    background: 'linear-gradient(135deg, #7c3aed 0%, #ff5a5f 100%)',
-                  }}
-                  className="w-13 h-13 rounded-full text-white flex items-center justify-center shadow-[0_8px_22px_rgba(124,58,237,0.3)] group-hover:scale-110 transition-transform duration-200"
-                >
-                  <Plus size={22} />
+                <span className="w-14 h-14 rounded-full bg-[var(--accent-primary)] text-white flex items-center justify-center shadow-[var(--shadow-glow)] group-hover:scale-110 transition-transform duration-200">
+                  <Plus size={24} />
                 </span>
                 <div className="space-y-0.5">
                   <span className="block font-editorial text-[18px] font-semibold text-[var(--text-primary)]">
@@ -516,22 +506,22 @@ export function WorkspacePage({
                     />
 
                     <div className="space-y-2">
-                      <h2 className="font-editorial text-[21px] font-semibold text-[var(--text-primary)] m-0 leading-snug line-clamp-2 group-hover:text-[var(--accent-primary)] transition-colors">
+                      <h2 className="font-editorial text-[23px] font-semibold text-[var(--text-primary)] m-0 leading-snug line-clamp-2 group-hover:text-[var(--accent-primary)] transition-colors">
                         {novel.title}
                       </h2>
 
                       {novel.synopsis ? (
-                        <p className="text-[12.5px] text-[var(--text-secondary)] m-0 line-clamp-3 leading-relaxed">
+                        <p className="text-[14px] text-[var(--text-secondary)] m-0 line-clamp-3 leading-relaxed">
                           {novel.synopsis}
                         </p>
                       ) : (
-                        <p className="text-[12px] italic text-[var(--text-muted)] m-0">
+                        <p className="text-[13.5px] italic text-[var(--text-muted)] m-0">
                           Ready for its opening premise...
                         </p>
                       )}
                     </div>
 
-                    <div className="pt-3 border-t border-[var(--border-default)] flex items-center justify-between text-[11.5px]">
+                    <div className="pt-3 border-t border-[var(--border-default)] flex items-center justify-between text-[12.5px]">
                       <span className="text-[var(--text-muted)] font-medium">
                         {totalLore === 0
                           ? 'Fresh world'

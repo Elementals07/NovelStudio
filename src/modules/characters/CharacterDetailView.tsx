@@ -1,4 +1,4 @@
-import { ArrowLeft, Plus, Trash2, Upload } from 'lucide-react';
+import { ArrowLeft, Check, Plus, Trash2, Upload } from 'lucide-react';
 import { useState } from 'react';
 import type { Database } from 'sql.js';
 import { deleteCharacter, updateCharacter } from '../../db/repositories/characterRepo';
@@ -65,7 +65,7 @@ function TextAreaField({
 }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <label className="text-[12px] font-medium text-[var(--text-secondary)]">
+      <label className="text-[13px] font-semibold text-[var(--text-secondary)]">
         {label}
       </label>
       <textarea
@@ -73,7 +73,7 @@ function TextAreaField({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full px-3 py-2 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)] transition-colors"
+        className="w-full px-3.5 py-2.5 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[14.5px] leading-relaxed text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-subtle)] transition-all"
       />
     </div>
   );
@@ -190,62 +190,79 @@ export function CharacterDetailView({
     .join('');
 
   return (
-    <div className="max-w-4xl mx-auto space-y-5">
-      {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-default)] pb-4">
-        <div className="flex items-center gap-3 min-w-0">
-          <Button variant="ghost" size="sm" onClick={onBack}>
-            <ArrowLeft size={14} />
-            Characters
-          </Button>
-          <span className="text-[var(--text-muted)]">/</span>
+    <div className="max-w-6xl mx-auto space-y-6 animate-fade-up">
+      {/* Dossier Header Card */}
+      <div
+        style={{ boxShadow: 'var(--shadow-card)' }}
+        className="rounded-[20px] border border-[var(--border-default)] bg-[var(--bg-surface)] overflow-hidden"
+      >
+        <div className="h-2 w-full bg-[var(--mod-characters)]" />
+        <div className="p-6 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-4 min-w-0">
+            <Button variant="ghost" size="sm" onClick={onBack}>
+              <ArrowLeft size={15} />
+              Characters
+            </Button>
 
-          <div className="w-10 h-10 rounded-full overflow-hidden border border-[var(--border-strong)] bg-[var(--accent-subtle)] flex items-center justify-center shrink-0">
-            {imageData ? (
-              <img
-                src={imageData}
-                alt={name}
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <span className="font-editorial text-[15px] font-medium text-[var(--text-primary)]">
-                {initials || '?'}
+            <div className="w-14 h-14 rounded-[16px] overflow-hidden border border-[rgba(232,93,74,0.25)] bg-[rgba(232,93,74,0.11)] flex items-center justify-center shrink-0">
+              {imageData ? (
+                <img
+                  src={imageData}
+                  alt={name}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <span className="font-editorial text-[22px] font-semibold text-[var(--mod-characters)]">
+                  {initials || '?'}
+                </span>
+              )}
+            </div>
+
+            <div className="min-w-0 space-y-1">
+              <div className="flex flex-wrap items-center gap-2.5">
+                <h2 className="font-editorial text-[28px] font-semibold m-0 truncate leading-tight">
+                  {name || 'Unnamed Character'}
+                </h2>
+                {profile.storyRole && <Badge tone="coral">{profile.storyRole}</Badge>}
+                <Badge tone={status.toLowerCase() === 'active' ? 'mint' : 'neutral'}>
+                  {status || 'Active'}
+                </Badge>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[13.5px] text-[var(--text-secondary)]">
+                {aliasesText.trim() && (
+                  <span className="italic text-[var(--text-muted)]">
+                    Aliases: {aliasesText}
+                  </span>
+                )}
+                {(profile.affiliation || profile.species) && (
+                  <span>
+                    {[profile.species, profile.affiliation].filter(Boolean).join(' · ')}
+                  </span>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            {savedNote && (
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[rgba(5,150,105,0.12)] text-[var(--status-success)] text-[13px] font-semibold animate-pop-in">
+                <Check size={13} strokeWidth={2.5} />
+                {savedNote}
               </span>
             )}
+            <Button variant="primary" size="sm" onClick={() => handleSave()}>
+              Save Changes
+            </Button>
+            <Button variant="danger" size="sm" onClick={handleDelete}>
+              <Trash2 size={14} />
+              Delete
+            </Button>
           </div>
-
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="font-editorial text-[24px] font-medium m-0 truncate">
-                {name || 'Unnamed Character'}
-              </h2>
-              {profile.storyRole && <Badge tone="accent">{profile.storyRole}</Badge>}
-              <Badge tone="neutral">{status || 'Active'}</Badge>
-            </div>
-            {(profile.affiliation || profile.species) && (
-              <p className="text-[12.5px] text-[var(--text-secondary)] m-0 mt-0.5 truncate">
-                {[profile.species, profile.affiliation].filter(Boolean).join(' · ')}
-              </p>
-            )}
-          </div>
-        </div>
-
-        <div className="flex items-center gap-2">
-          {savedNote && (
-            <span className="text-[12px] text-[var(--status-success)]">{savedNote}</span>
-          )}
-          <Button variant="primary" size="sm" onClick={() => handleSave()}>
-            Save Changes
-          </Button>
-          <Button variant="danger" size="sm" onClick={handleDelete}>
-            <Trash2 size={13} />
-            Delete
-          </Button>
         </div>
       </div>
 
       {/* Progressive Tabs */}
-      <div className="flex flex-wrap items-center gap-1.5 border-b border-[var(--border-default)] pb-3">
+      <div className="flex flex-wrap items-center gap-2 border-b border-[var(--border-default)] pb-3.5">
         {TABS.map((tab) => {
           const active = activeTab === tab.id;
           return (
@@ -256,9 +273,9 @@ export function CharacterDetailView({
                 playTap();
                 setActiveTab(tab.id);
               }}
-              className={`h-8 px-3.5 rounded-full text-[12.5px] font-medium transition-all duration-150 cursor-pointer border ${
+              className={`h-9 px-4 rounded-full text-[13.5px] font-semibold transition-all duration-150 cursor-pointer border active:scale-[0.97] ${
                 active
-                  ? 'bg-[var(--accent-primary)] text-[var(--bg-surface)] border-transparent'
+                  ? 'bg-[var(--accent-primary)] text-white border-transparent shadow-2xs'
                   : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-default)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]'
               }`}
             >
@@ -269,7 +286,7 @@ export function CharacterDetailView({
       </div>
 
       {/* Tab Content */}
-      <form onSubmit={handleSave} className="space-y-4">
+      <form key={activeTab} onSubmit={handleSave} className="space-y-5 animate-fade-up">
         {activeTab === 'identity' && (
           <div className="border border-[var(--border-default)] rounded-[14px] bg-[var(--bg-surface)] p-5 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--border-default)]">

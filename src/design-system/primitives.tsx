@@ -17,16 +17,16 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    'inline-flex items-center justify-center gap-1.5 font-semibold rounded-full border transition-all duration-150 cursor-pointer active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]';
+    'inline-flex items-center justify-center gap-2 font-semibold rounded-full border transition-all duration-150 cursor-pointer active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]';
 
   const sizes: Record<ButtonSize, string> = {
-    sm: 'h-8 px-3.5 text-[12.5px]',
-    md: 'h-9 px-4.5 text-[13px]',
+    sm: 'h-9 px-4 text-[13.5px]',
+    md: 'h-10 px-5 text-[14.5px]',
   };
 
   const variants: Record<ButtonVariant, string> = {
     primary:
-      'bg-[var(--accent-primary)] text-white border-transparent hover:bg-[var(--accent-primary-hover)] shadow-[0_4px_14px_rgba(124,58,237,0.28)] hover:shadow-[0_6px_20px_rgba(124,58,237,0.36)]',
+      'bg-[var(--accent-primary)] text-white border-transparent hover:bg-[var(--accent-primary-hover)] shadow-[0_3px_12px_rgba(91,79,233,0.24)] hover:shadow-[0_5px_16px_rgba(91,79,233,0.32)]',
     secondary:
       'bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] hover:border-[var(--accent-primary)]/40',
     ghost:
@@ -55,14 +55,14 @@ export function Input({ label, id, className = '', ...props }: InputProps) {
       {label && (
         <label
           htmlFor={id}
-          className="text-[12px] font-semibold text-[var(--text-secondary)]"
+          className="text-[13px] font-semibold text-[var(--text-secondary)]"
         >
           {label}
         </label>
       )}
       <input
         id={id}
-        className={`h-9.5 px-3.5 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[13px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-subtle)] transition-all ${className}`}
+        className={`h-10 px-3.5 rounded-[10px] bg-[var(--bg-surface)] border border-[var(--border-strong)] text-[14.5px] text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-subtle)] transition-all ${className}`}
         {...props}
       />
     </div>
@@ -96,30 +96,30 @@ export function Badge({ tone = 'neutral', children, className = '' }: BadgeProps
     accent:
       'bg-[var(--accent-subtle)] text-[var(--accent-primary)] border-transparent',
     warm:
-      'bg-[rgba(255,90,95,0.12)] text-[var(--accent-warm)] border-transparent',
+      'bg-[rgba(232,93,74,0.12)] text-[var(--accent-warm)] border-transparent',
     success:
-      'bg-[rgba(16,185,129,0.12)] text-[var(--status-success)] border-transparent',
+      'bg-[rgba(5,150,105,0.12)] text-[var(--status-success)] border-transparent',
     warning:
-      'bg-[rgba(245,158,11,0.12)] text-[var(--status-warning)] border-transparent',
+      'bg-[rgba(217,119,6,0.12)] text-[var(--status-warning)] border-transparent',
     danger:
-      'bg-[rgba(239,68,68,0.12)] text-[var(--status-danger)] border-transparent',
+      'bg-[rgba(220,38,38,0.12)] text-[var(--status-danger)] border-transparent',
     violet:
-      'bg-[rgba(124,58,237,0.12)] text-[var(--mod-progression)] border-transparent',
+      'bg-[rgba(91,79,233,0.12)] text-[var(--mod-progression)] border-transparent',
     coral:
-      'bg-[rgba(255,90,95,0.12)] text-[var(--mod-characters)] border-transparent',
+      'bg-[rgba(232,93,74,0.12)] text-[var(--mod-characters)] border-transparent',
     cyan:
-      'bg-[rgba(14,165,233,0.12)] text-[var(--mod-world)] border-transparent',
+      'bg-[rgba(13,148,136,0.12)] text-[var(--mod-world)] border-transparent',
     mint:
-      'bg-[rgba(16,185,129,0.12)] text-[var(--mod-timeline)] border-transparent',
+      'bg-[rgba(5,150,105,0.12)] text-[var(--mod-timeline)] border-transparent',
     amber:
-      'bg-[rgba(245,158,11,0.14)] text-[var(--mod-planning)] border-transparent',
+      'bg-[rgba(217,119,6,0.13)] text-[var(--mod-planning)] border-transparent',
     pink:
-      'bg-[rgba(236,72,153,0.12)] text-[var(--mod-relationships)] border-transparent',
+      'bg-[rgba(217,70,143,0.12)] text-[var(--mod-relationships)] border-transparent',
   };
 
   return (
     <span
-      className={`inline-flex items-center gap-1 px-2.5 py-1 text-[11px] font-semibold rounded-full border leading-none ${tones[tone]} ${className}`}
+      className={`inline-flex items-center gap-1 px-2.5 py-1 text-[12px] font-semibold rounded-full border leading-none ${tones[tone]} ${className}`}
     >
       {children}
     </span>
@@ -134,11 +134,11 @@ interface EmptyStateProps {
 
 export function EmptyState({ title, description, action }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center py-14 px-6 text-center border border-dashed border-[var(--border-strong)] rounded-[18px] bg-[var(--bg-surface)] shadow-[var(--shadow-card)]">
-      <p className="font-editorial text-[22px] font-semibold text-[var(--text-primary)] m-0">
+    <div className="flex flex-col items-center justify-center py-14 px-6 text-center border border-dashed border-[var(--border-strong)] rounded-[18px] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] animate-fade-up">
+      <p className="font-editorial text-[24px] font-semibold text-[var(--text-primary)] m-0">
         {title}
       </p>
-      <p className="text-[13px] text-[var(--text-secondary)] mt-1.5 mb-5 max-w-md">
+      <p className="text-[14.5px] text-[var(--text-secondary)] mt-2 mb-6 max-w-md leading-relaxed">
         {description}
       </p>
       {action}

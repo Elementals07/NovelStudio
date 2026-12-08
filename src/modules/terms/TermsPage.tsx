@@ -69,13 +69,13 @@ export function TermsPage({ db, novelId }: TermsPageProps) {
   }
 
   return (
-    <div className="max-w-5xl mx-auto space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+    <div className="max-w-6xl mx-auto space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-editorial text-[28px] font-medium m-0">
-            Terms & Classifications
+          <h1 className="font-editorial text-[32px] font-semibold text-[var(--text-primary)] m-0 leading-tight">
+            Terms & Encyclopedia
           </h1>
-          <p className="text-[13px] text-[var(--text-secondary)] m-0 mt-0.5">
+          <p className="text-[15px] text-[var(--text-secondary)] m-0 mt-1">
             In-world glossary, jargon, and ordered classifications (separate from Progression).
           </p>
         </div>
@@ -136,36 +136,40 @@ export function TermsPage({ db, novelId }: TermsPageProps) {
           }
         />
       ) : (
-        <div className="space-y-2.5">
-          {filtered.map((item) => (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {filtered.map((item, idx) => (
             <div
               key={item.id}
-              className="flex items-start justify-between gap-3 p-4 rounded-[14px] border border-[var(--border-default)] bg-[var(--bg-surface)]"
+              style={{
+                boxShadow: 'var(--shadow-card)',
+                animationDelay: `${idx * 25}ms`,
+              }}
+              className="flex items-start justify-between gap-3 p-5 rounded-[16px] border border-[var(--border-default)] bg-[var(--bg-surface)] studio-card-interactive animate-fade-up"
             >
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <div className="flex flex-wrap items-center gap-2">
                   {item.sortOrder !== null && (
-                    <span className="font-mono text-[11.5px] px-2 py-0.5 rounded-full bg-[var(--bg-subtle)] text-[var(--text-muted)]">
+                    <span className="font-mono text-[12px] font-semibold px-2.5 py-0.5 rounded-full bg-[var(--bg-subtle)] text-[var(--text-muted)]">
                       #{item.sortOrder}
                     </span>
                   )}
-                  <h3 className="font-editorial text-[18px] font-medium m-0">
+                  <h3 className="font-editorial text-[21px] font-semibold text-[var(--text-primary)] m-0">
                     {item.term}
                   </h3>
-                  <Badge tone="accent">{item.category}</Badge>
+                  <Badge tone="cyan">{item.category}</Badge>
                   {item.aliases.length > 0 && (
-                    <span className="text-[12px] text-[var(--text-muted)]">
+                    <span className="text-[13px] text-[var(--text-muted)]">
                       aka {item.aliases.join(', ')}
                     </span>
                   )}
                 </div>
                 {item.definition && (
-                  <p className="text-[13px] text-[var(--text-secondary)] m-0">
+                  <p className="text-[14.5px] text-[var(--text-secondary)] m-0 leading-relaxed">
                     {item.definition}
                   </p>
                 )}
                 {item.firstAppearance && (
-                  <p className="text-[11.5px] text-[var(--text-muted)] m-0">
+                  <p className="text-[12.5px] text-[var(--text-muted)] m-0">
                     First appearance: {item.firstAppearance}
                   </p>
                 )}
@@ -177,10 +181,10 @@ export function TermsPage({ db, novelId }: TermsPageProps) {
                   deleteTerm(db, item.id);
                   setRevision((r) => r + 1);
                 }}
-                className="text-[var(--text-muted)] hover:text-[var(--status-danger)] p-1 cursor-pointer"
+                className="text-[var(--text-muted)] hover:text-[var(--status-danger)] p-1.5 cursor-pointer"
                 title="Delete term"
               >
-                <Trash2 size={13} />
+                <Trash2 size={14} />
               </button>
             </div>
           ))}
