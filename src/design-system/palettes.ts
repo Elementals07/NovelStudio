@@ -2,18 +2,76 @@ export interface CoverPalette {
   id: string;
   name: string;
   accent: string;
+  secondary: string;
+  gradient: string;
   tint: string;
 }
 
 export const COVER_PALETTES: CoverPalette[] = [
-  { id: 'indigo', name: 'Midnight Indigo', accent: '#5b4fe9', tint: 'rgba(91, 79, 233, 0.08)' },
-  { id: 'terracotta', name: 'Terracotta Clay', accent: '#d4653b', tint: 'rgba(212, 101, 59, 0.09)' },
-  { id: 'sage', name: 'Sage Forest', accent: '#2f855a', tint: 'rgba(47, 133, 90, 0.08)' },
-  { id: 'gold', name: 'Burnished Gold', accent: '#b7791f', tint: 'rgba(183, 121, 31, 0.09)' },
-  { id: 'plum', name: 'Plum Velvet', accent: '#7b4397', tint: 'rgba(123, 67, 151, 0.08)' },
-  { id: 'rose', name: 'Crimson Rose', accent: '#c5305c', tint: 'rgba(197, 48, 92, 0.08)' },
-  { id: 'teal', name: 'Ocean Teal', accent: '#2c7a7b', tint: 'rgba(44, 122, 123, 0.08)' },
-  { id: 'slate', name: 'Slate Ink', accent: '#4a5568', tint: 'rgba(74, 85, 104, 0.08)' },
+  {
+    id: 'indigo',
+    name: 'Electric Violet',
+    accent: '#7c3aed',
+    secondary: '#ec4899',
+    gradient: 'linear-gradient(135deg, #7c3aed 0%, #6366f1 55%, #ec4899 100%)',
+    tint: 'rgba(124, 58, 237, 0.12)',
+  },
+  {
+    id: 'terracotta',
+    name: 'Coral Sunset',
+    accent: '#ff5a5f',
+    secondary: '#f59e0b',
+    gradient: 'linear-gradient(135deg, #ff5a5f 0%, #f97316 55%, #fbbf24 100%)',
+    tint: 'rgba(255, 90, 95, 0.12)',
+  },
+  {
+    id: 'sage',
+    name: 'Emerald Mint',
+    accent: '#10b981',
+    secondary: '#06b6d4',
+    gradient: 'linear-gradient(135deg, #10b981 0%, #14b8a6 55%, #06b6d4 100%)',
+    tint: 'rgba(16, 185, 129, 0.12)',
+  },
+  {
+    id: 'gold',
+    name: 'Solar Amber',
+    accent: '#f59e0b',
+    secondary: '#ff5a5f',
+    gradient: 'linear-gradient(135deg, #f59e0b 0%, #fb923c 55%, #f43f5e 100%)',
+    tint: 'rgba(245, 158, 11, 0.13)',
+  },
+  {
+    id: 'plum',
+    name: 'Orchid Bloom',
+    accent: '#a855f7',
+    secondary: '#38bdf8',
+    gradient: 'linear-gradient(135deg, #9333ea 0%, #c084fc 55%, #38bdf8 100%)',
+    tint: 'rgba(168, 85, 247, 0.12)',
+  },
+  {
+    id: 'rose',
+    name: 'Neon Berry',
+    accent: '#ec4899',
+    secondary: '#8b5cf6',
+    gradient: 'linear-gradient(135deg, #ec4899 0%, #f43f5e 55%, #8b5cf6 100%)',
+    tint: 'rgba(236, 72, 153, 0.12)',
+  },
+  {
+    id: 'teal',
+    name: 'Sky Lagoon',
+    accent: '#0ea5e9',
+    secondary: '#6366f1',
+    gradient: 'linear-gradient(135deg, #0ea5e9 0%, #06b6d4 55%, #6366f1 100%)',
+    tint: 'rgba(14, 165, 233, 0.12)',
+  },
+  {
+    id: 'slate',
+    name: 'Cosmic Indigo',
+    accent: '#4f46e5',
+    secondary: '#0ea5e9',
+    gradient: 'linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #0ea5e9 100%)',
+    tint: 'rgba(79, 70, 229, 0.12)',
+  },
 ];
 
 export function getCoverPalette(id?: string, fallbackIndex = 0): CoverPalette {

@@ -118,7 +118,9 @@ export function App() {
       activeSection={activeSection}
       onSelectSection={setActiveSection}
       onSwitchNovel={handleSwitchNovel}
+      onOpenSearch={() => setSearchOpen(true)}
       novelTitle={activeNovel.title}
+      novelCoverTheme={activeNovel.customMetadata.coverTheme}
     >
       {activeSection === 'overview' && (
         <OverviewPage

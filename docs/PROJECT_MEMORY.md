@@ -11,7 +11,7 @@
   - Step 6: Relationships, Graphs & Family Tree (`relationshipRepo.ts`, `RelationshipsPage`, `CharacterRelationshipsPanel` with single-edge directional links, computed inverses, `@xyflow/react` + `elkjs` graph, generational Family Tree)
   - Step 7: Planning, Timeline, Foreshadowing & Terms (`planningRepo.ts`, `PlanningPage`, `TimelinePage`, `ForeshadowingPage`, `TermsPage`)
   - Step 8: Documents, Global Search & Cross-Novel Sharing (`documentRepo.ts`, `DocumentsPage` with nested folders & `@mention` backlinks, `GlobalSearchModal` via `Cmd/Ctrl+K`, Universe Shared Library in `WorldPage`)
-  - UI/UX Redesign: Novelcrafter-home-inspired light editorial theme, Reedsy-style `3:4` book-cover shelf, optional Web Audio sound engine (`sound.ts`)
+  - UI/UX Redesign: Prism Storybook visual identity (`Fraunces` + `Plus Jakarta Sans` + `JetBrains Mono`, Electric Violet primary with Coral/Cyan/Mint/Amber/Pink module identities, gradient book covers, Nebula dark theme, `prefers-reduced-motion` support)
 - **Verified:** `npm run build` passes; `npm test` passes (`19/19` tests across 8 test files).
 - **Next Step:** All core roadmap modules (Steps 1–8) are implemented and verified. Ready for polish, E2E browser testing, or additional features.
 
