@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from 'react';
 
-type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger';
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger' | 'gold';
 type ButtonSize = 'sm' | 'md';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
@@ -17,7 +17,7 @@ export function Button({
   ...props
 }: ButtonProps) {
   const base =
-    'inline-flex items-center justify-center gap-2 font-semibold rounded-full border transition-all duration-150 cursor-pointer active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-primary)]';
+    'inline-flex items-center justify-center gap-2 font-semibold rounded-full border transition-all duration-150 cursor-pointer active:scale-[0.97] disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-gold)]';
 
   const sizes: Record<ButtonSize, string> = {
     sm: 'h-9 px-4 text-[13.5px]',
@@ -26,9 +26,11 @@ export function Button({
 
   const variants: Record<ButtonVariant, string> = {
     primary:
-      'bg-[var(--accent-primary)] text-white border-transparent hover:bg-[var(--accent-primary-hover)] shadow-[0_3px_12px_rgba(91,79,233,0.24)] hover:shadow-[0_5px_16px_rgba(91,79,233,0.32)]',
+      'shimmer bg-[linear-gradient(135deg,var(--accent-primary)_0%,#7a5cff_58%,var(--accent-primary-hover)_100%)] text-white border-[var(--accent-gold)]/50 hover:border-[var(--accent-gold)] shadow-[var(--shadow-glow)] hover:shadow-[0_6px_20px_rgba(91,61,232,0.36)]',
+    gold:
+      'bg-[linear-gradient(135deg,var(--accent-gold-strong)_0%,var(--accent-gold)_48%,var(--accent-gold-bright)_100%)] text-[#241a08] border-[var(--accent-gold-bright)]/70 hover:brightness-105 shadow-[var(--shadow-gold)] font-bold',
     secondary:
-      'bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] hover:border-[var(--accent-primary)]/40',
+      'bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--border-strong)] hover:bg-[var(--bg-subtle)] hover:border-[var(--accent-gold)] shadow-[var(--shadow-card)]',
     ghost:
       'bg-transparent text-[var(--text-secondary)] border-transparent hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]',
     danger:
@@ -81,7 +83,8 @@ type BadgeTone =
   | 'cyan'
   | 'mint'
   | 'amber'
-  | 'pink';
+  | 'pink'
+  | 'gold';
 
 interface BadgeProps {
   tone?: BadgeTone;
@@ -96,25 +99,27 @@ export function Badge({ tone = 'neutral', children, className = '' }: BadgeProps
     accent:
       'bg-[var(--accent-subtle)] text-[var(--accent-primary)] border-transparent',
     warm:
-      'bg-[rgba(232,93,74,0.12)] text-[var(--accent-warm)] border-transparent',
+      'bg-[rgba(194,89,63,0.14)] text-[var(--accent-warm)] border-transparent',
     success:
-      'bg-[rgba(5,150,105,0.12)] text-[var(--status-success)] border-transparent',
+      'bg-[rgba(15,122,61,0.14)] text-[var(--status-success)] border-transparent',
     warning:
-      'bg-[rgba(217,119,6,0.12)] text-[var(--status-warning)] border-transparent',
+      'bg-[rgba(178,106,10,0.14)] text-[var(--status-warning)] border-transparent',
     danger:
-      'bg-[rgba(220,38,38,0.12)] text-[var(--status-danger)] border-transparent',
+      'bg-[rgba(179,38,30,0.12)] text-[var(--status-danger)] border-transparent',
     violet:
-      'bg-[rgba(91,79,233,0.12)] text-[var(--mod-progression)] border-transparent',
+      'bg-[rgba(91,61,232,0.12)] text-[var(--mod-progression)] border-transparent',
     coral:
-      'bg-[rgba(232,93,74,0.12)] text-[var(--mod-characters)] border-transparent',
+      'bg-[rgba(194,89,63,0.14)] text-[var(--mod-characters)] border-transparent',
     cyan:
-      'bg-[rgba(13,148,136,0.12)] text-[var(--mod-world)] border-transparent',
+      'bg-[rgba(15,122,82,0.12)] text-[var(--mod-world)] border-transparent',
     mint:
-      'bg-[rgba(5,150,105,0.12)] text-[var(--mod-timeline)] border-transparent',
+      'bg-[rgba(15,122,61,0.12)] text-[var(--mod-timeline)] border-transparent',
     amber:
-      'bg-[rgba(217,119,6,0.13)] text-[var(--mod-planning)] border-transparent',
+      'bg-[rgba(196,122,18,0.14)] text-[var(--mod-planning)] border-transparent',
     pink:
-      'bg-[rgba(217,70,143,0.12)] text-[var(--mod-relationships)] border-transparent',
+      'bg-[rgba(192,42,106,0.12)] text-[var(--mod-relationships)] border-transparent',
+    gold:
+      'bg-[var(--accent-gold-soft)] text-[var(--accent-gold-strong)] border-[var(--border-gold)]',
   };
 
   return (
@@ -126,6 +131,66 @@ export function Badge({ tone = 'neutral', children, className = '' }: BadgeProps
   );
 }
 
+interface OrnamentProps {
+  className?: string;
+}
+
+export function Ornament({ className = '' }: OrnamentProps) {
+  return (
+    <div
+      className={`flex items-center justify-center gap-2 ${className}`}
+      aria-hidden="true"
+    >
+      <span className="h-px w-10 bg-gradient-to-r from-transparent to-[var(--accent-gold)]/70" />
+      <span className="text-[10px] leading-none text-[var(--accent-gold)]">◆</span>
+      <span className="h-px w-10 bg-gradient-to-l from-transparent to-[var(--accent-gold)]/70" />
+    </div>
+  );
+}
+
+interface SectionHeadingProps {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  action?: ReactNode;
+  align?: 'left' | 'center';
+  className?: string;
+}
+
+export function SectionHeading({
+  eyebrow,
+  title,
+  description,
+  action,
+  align = 'left',
+  className = '',
+}: SectionHeadingProps) {
+  return (
+    <div
+      className={`flex flex-wrap items-end justify-between gap-4 ${
+        align === 'center' ? 'flex-col text-center items-center' : ''
+      } ${className}`}
+    >
+      <div className={align === 'center' ? 'space-y-1.5' : 'space-y-1.5'}>
+        {eyebrow && (
+          <div className="font-display text-[11px] uppercase tracking-[0.22em] text-[var(--accent-gold-strong)]">
+            {eyebrow}
+          </div>
+        )}
+        <h2 className="font-editorial text-[26px] md:text-[30px] font-semibold text-[var(--text-primary)] m-0 leading-tight">
+          {title}
+        </h2>
+        {description && (
+          <p className="text-[14.5px] text-[var(--text-secondary)] m-0 max-w-2xl">
+            {description}
+          </p>
+        )}
+      </div>
+      {action}
+    </div>
+  );
+}
+
 interface EmptyStateProps {
   title: string;
   description: string;
@@ -134,7 +199,8 @@ interface EmptyStateProps {
 
 export function EmptyState({ title, description, action }: EmptyStateProps) {
   return (
-    <div className="flex flex-col items-center justify-center py-14 px-6 text-center border border-dashed border-[var(--border-strong)] rounded-[18px] bg-[var(--bg-surface)] shadow-[var(--shadow-card)] animate-fade-up">
+    <div className="flex flex-col items-center justify-center py-14 px-6 text-center border border-dashed border-[var(--border-gold)] rounded-[18px] bg-[var(--bg-surface)] parchment-grain shadow-[var(--shadow-card)] animate-fade-up">
+      <Ornament className="mb-4" />
       <p className="font-editorial text-[24px] font-semibold text-[var(--text-primary)] m-0">
         {title}
       </p>

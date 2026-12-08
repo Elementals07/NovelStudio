@@ -20,3 +20,9 @@
 ## 5. UI/UX Anti-Patterns Rejected by User
 - **Avoid:** Cold gray SaaS tables, dark/cramped Novelcrafter-workspace styling, and empty `0`-counter dashboard stat grids.
 - **Prefer:** Airy warm alabaster/blush-rose light editorial theme, `Newsreader` + `Plus Jakarta Sans`, vertical `3:4` book-cover cards, and high-information-efficiency cards (name + role pills + summary).
+
+## 6. Fantasy Theme Direction: "Arcane Ink & Gold"
+- **Rejected:** Timid pastel lavender/violet alone reads as wellness/SaaS, not fantasy. Generic pastel landscape heroes feel artificial.
+- **Rule:** Keep light-first + airy, but add fantasy energy via parchment surfaces, midnight-indigo structural panels, molten-gold accents, jewel module tints, Cinzel display eyebrows/wordmark, and gold-foil large display text.
+- **Contrast:** Gold is for accents, icons, eyebrows, borders, and large display text only — never small body text on parchment (fails AA). Use `--accent-gold-strong` for readable gold text.
+- **Custom covers:** Users can upload their own cover art (≤8 MB, stored as data URL in `novels.custom_metadata_json.coverImage`). Generated `public/assets/covers/*.svg` are fallbacks only; keep upload affordances prominent (create modal dropzone, card 3-dot menu, Overview hover button).

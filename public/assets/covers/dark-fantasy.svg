@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#170b16"/>
+      <stop offset="45%" stop-color="#3a1220"/>
+      <stop offset="72%" stop-color="#1d0b16"/>
+      <stop offset="100%" stop-color="#080409"/>
+    </linearGradient>
+    <radialGradient id="blood" cx="52%" cy="26%" r="40%">
+      <stop offset="0%" stop-color="#ff9a8a" stop-opacity="0.7"/>
+      <stop offset="34%" stop-color="#c83a4a" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#170b16" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d99aa0" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#080409" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="480" fill="url(#sky)"/>
+  <rect width="360" height="480" fill="url(#blood)"/>
+
+  <g fill="#f3d6d6" fill-opacity="0.55">
+    <circle cx="52" cy="58" r="1"/><circle cx="120" cy="36" r="0.8"/>
+    <circle cx="296" cy="66" r="1.1"/><circle cx="322" cy="132" r="0.8"/>
+    <circle cx="70" cy="140" r="0.9"/><circle cx="248" cy="40" r="0.8"/>
+  </g>
+
+  <circle cx="196" cy="124" r="38" fill="#e8706a"/>
+  <circle cx="196" cy="124" r="38" fill="#b3303a" fill-opacity="0.35"/>
+  <circle cx="208" cy="112" r="7" fill="#9c2630" fill-opacity="0.4"/>
+  <circle cx="186" cy="140" r="5" fill="#9c2630" fill-opacity="0.35"/>
+
+  <!-- Bats -->
+  <g fill="#080409" opacity="0.85">
+    <path d="M92,86 C100,80 108,82 112,78 C114,84 112,90 106,94 C102,98 96,96 92,92 C88,96 82,98 78,94 C72,90 70,84 72,78 C76,82 84,80 92,86 Z"/>
+    <path d="M270,70 C276,66 282,68 285,65 C286,69 285,73 281,76 C278,78 274,77 271,74 C268,77 264,78 261,76 C257,73 256,69 257,65 C260,68 265,66 270,70 Z"/>
+    <path d="M232,110 C237,107 242,108 244,106 C245,109 244,112 241,114 C239,116 236,115 234,113 C232,115 229,116 227,114 C224,112 224,109 224,106 C227,108 230,107 232,110 Z"/>
+  </g>
+
+  <!-- Gothic cathedral spires -->
+  <g fill="#0d0710" transform="translate(24,132)">
+    <rect x="34" y="150" width="46" height="150"/>
+    <polygon points="34,150 57,44 80,150"/>
+    <rect x="86" y="92" width="30" height="208"/>
+    <polygon points="86,92 101,-22 116,92"/>
+    <rect x="126" y="150" width="50" height="150"/>
+    <polygon points="126,150 151,58 176,150"/>
+    <rect x="182" y="118" width="34" height="182"/>
+    <polygon points="182,118 199,20 216,118"/>
+    <rect x="224" y="162" width="44" height="138"/>
+    <polygon points="224,162 246,78 268,162"/>
+    <rect x="0" y="188" width="40" height="112"/>
+    <polygon points="0,188 20,120 40,188"/>
+    <!-- Rose windows -->
+    <circle cx="101" cy="76" r="9" fill="#c83a4a" fill-opacity="0.7"/>
+    <circle cx="101" cy="76" r="4" fill="#f4dd8f" fill-opacity="0.55"/>
+    <circle cx="57" cy="128" r="6" fill="#c83a4a" fill-opacity="0.5"/>
+    <circle cx="246" cy="150" r="5" fill="#c83a4a" fill-opacity="0.45"/>
+    <!-- Lit lancet windows -->
+    <g fill="#e7c25c" fill-opacity="0.6">
+      <rect x="47" y="160" width="4" height="16" rx="2"/>
+      <rect x="63" y="160" width="4" height="16" rx="2"/>
+      <rect x="140" y="176" width="4" height="14" rx="2"/>
+      <rect x="196" y="150" width="3.5" height="14" rx="2"/>
+    </g>
+  </g>
+
+  <!-- Fog band -->
+  <ellipse cx="180" cy="356" rx="250" ry="46" fill="url(#fog)"/>
+  <path d="M0,372 C90,352 170,384 250,360 C310,344 340,360 360,368 L360,480 L0,480 Z" fill="#0a0509"/>
+  <path d="M0,422 C120,404 240,418 360,400 L360,480 L0,480 Z" fill="#050306"/>
+
+  <!-- Gold frame -->
+  <rect x="12" y="12" width="336" height="456" fill="none" stroke="#c9a43c" stroke-opacity="0.28" stroke-width="1.5"/>
+  <rect x="18" y="18" width="324" height="444" fill="none" stroke="#c9a43c" stroke-opacity="0.12" stroke-width="1"/>
+  <g fill="#c9a43c" fill-opacity="0.7">
+    <circle cx="12" cy="12" r="2.2"/><circle cx="348" cy="12" r="2.2"/>
+    <circle cx="12" cy="468" r="2.2"/><circle cx="348" cy="468" r="2.2"/>
+  </g>
+</svg>

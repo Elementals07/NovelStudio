@@ -1,15 +1,15 @@
 import {
-  ArrowLeftRight,
   BookMarked,
-  BookOpen,
   CalendarClock,
   ChevronLeft,
   ChevronRight,
+  Feather,
   FileText,
   GitFork,
   Globe,
   Layers,
   LayoutDashboard,
+  Library,
   Moon,
   PanelRightClose,
   PanelRightOpen,
@@ -23,7 +23,6 @@ import {
   VolumeX,
 } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
-import { getCoverPalette } from '../design-system/palettes';
 import { Button } from '../design-system/primitives';
 import { isSoundEnabled, playTap, setSoundEnabled } from '../utils/sound';
 
@@ -43,34 +42,33 @@ export type NavSectionId =
 interface NavItem {
   id: NavSectionId;
   label: string;
-  accent: string;
   icon: ReactNode;
 }
 
 const NAV_GROUPS: Array<{ title: string; items: NavItem[] }> = [
   {
-    title: 'Story',
+    title: 'STUDIO',
     items: [
-      { id: 'overview', label: 'Overview', accent: 'var(--accent-primary)', icon: <LayoutDashboard size={15} strokeWidth={2} /> },
-      { id: 'planning', label: 'Planning', accent: 'var(--mod-planning)', icon: <Layers size={15} strokeWidth={2} /> },
-      { id: 'timeline', label: 'Timeline', accent: 'var(--mod-timeline)', icon: <CalendarClock size={15} strokeWidth={2} /> },
-      { id: 'foreshadowing', label: 'Foreshadowing', accent: 'var(--mod-foreshadowing)', icon: <Sparkles size={15} strokeWidth={2} /> },
+      { id: 'overview', label: 'Overview', icon: <LayoutDashboard size={16} strokeWidth={1.9} /> },
     ],
   },
   {
-    title: 'World & Cast',
+    title: 'WORLDBUILDING',
     items: [
-      { id: 'characters', label: 'Characters', accent: 'var(--mod-characters)', icon: <Users size={15} strokeWidth={2} /> },
-      { id: 'world', label: 'World', accent: 'var(--mod-world)', icon: <Globe size={15} strokeWidth={2} /> },
-      { id: 'progression', label: 'Progression', accent: 'var(--mod-progression)', icon: <TrendingUp size={15} strokeWidth={2} /> },
-      { id: 'relationships', label: 'Relationships', accent: 'var(--mod-relationships)', icon: <GitFork size={15} strokeWidth={2} /> },
+      { id: 'characters', label: 'Characters', icon: <Users size={16} strokeWidth={1.9} /> },
+      { id: 'world', label: 'World & Lore', icon: <Globe size={16} strokeWidth={1.9} /> },
+      { id: 'timeline', label: 'Timeline', icon: <CalendarClock size={16} strokeWidth={1.9} /> },
+      { id: 'planning', label: 'Story Arcs', icon: <Layers size={16} strokeWidth={1.9} /> },
+      { id: 'relationships', label: 'Relationships', icon: <GitFork size={16} strokeWidth={1.9} /> },
+      { id: 'progression', label: 'Progression', icon: <TrendingUp size={16} strokeWidth={1.9} /> },
+      { id: 'foreshadowing', label: 'Foreshadowing', icon: <Sparkles size={16} strokeWidth={1.9} /> },
     ],
   },
   {
-    title: 'Reference',
+    title: 'RESOURCES',
     items: [
-      { id: 'terms', label: 'Terms', accent: 'var(--mod-terms)', icon: <BookMarked size={15} strokeWidth={2} /> },
-      { id: 'documents', label: 'Documents', accent: 'var(--mod-documents)', icon: <FileText size={15} strokeWidth={2} /> },
+      { id: 'documents', label: 'Documents', icon: <FileText size={16} strokeWidth={1.9} /> },
+      { id: 'terms', label: 'Terms', icon: <BookMarked size={16} strokeWidth={1.9} /> },
     ],
   },
 ];
@@ -95,7 +93,6 @@ export function AppShell({
   onSwitchNovel,
   onOpenSearch,
   novelTitle,
-  novelCoverTheme,
   inspectorTitle = 'Inspector',
   inspectorContent,
   children,
@@ -130,8 +127,6 @@ export function AppShell({
   const currentNav = ALL_NAV_ITEMS.find((n) => n.id === activeSection);
   const headerTitle =
     activeSection === 'settings' ? 'Novel Settings' : (currentNav?.label ?? 'Workspace');
-  const headerAccent = currentNav?.accent ?? 'var(--accent-primary)';
-  const coverPalette = getCoverPalette(novelCoverTheme, 0);
 
   function handleNavClick(id: NavSectionId) {
     playTap();
@@ -147,13 +142,14 @@ export function AppShell({
 
   return (
     <div className="flex h-screen w-screen overflow-hidden bg-[var(--bg-canvas)] text-[var(--text-primary)]">
-      {/* Left Studio Rail */}
+      {/* Compact Vertical Sidebar matching Reference */}
       {sidebarOpen && (
         <aside
           aria-label="Primary navigation"
-          className="w-[254px] shrink-0 flex flex-col border-r border-[var(--border-default)] bg-[var(--bg-surface)] select-none"
+          className="w-[240px] shrink-0 flex flex-col border-r border-[var(--border-default)] bg-[var(--bg-surface)] select-none"
         >
-          <div className="h-14 px-3.5 flex items-center justify-between border-b border-[var(--border-default)]">
+          {/* NovelStudio Brand Header */}
+          <div className="px-4 pt-4 pb-3 flex items-start justify-between border-b border-[var(--border-default)]">
             <button
               type="button"
               onClick={() => {
@@ -163,22 +159,24 @@ export function AppShell({
               title="Back to Bookshelf"
               className="flex items-center gap-2.5 min-w-0 text-left group cursor-pointer"
             >
-              <span
-                style={{ background: coverPalette.gradient }}
-                className="w-7 h-7 rounded-[9px] text-white flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform"
-              >
-                <BookOpen size={14} strokeWidth={2.2} />
+              <span className="w-8 h-8 rounded-[9px] bg-[var(--accent-subtle)] text-[var(--accent-primary)] flex items-center justify-center shrink-0">
+                <Feather size={16} strokeWidth={2.1} />
               </span>
-              <span className="font-editorial font-semibold text-[16px] truncate group-hover:text-[var(--accent-primary)] transition-colors">
-                {novelTitle}
-              </span>
+              <div className="min-w-0">
+                <div className="font-editorial font-semibold text-[18px] leading-tight text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
+                  NovelStudio
+                </div>
+                <div className="text-[11px] text-[var(--text-muted)] truncate">
+                  Your World. Your Stories.
+                </div>
+              </div>
             </button>
             <button
               type="button"
               onClick={() => setSidebarOpen(false)}
               aria-label="Collapse sidebar"
               title="Collapse sidebar (Ctrl+\)"
-              className="p-1.5 rounded-[8px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer transition-colors"
+              className="p-1 rounded-[7px] text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer transition-colors"
             >
               <ChevronLeft size={14} />
             </button>
@@ -191,24 +189,37 @@ export function AppShell({
                 playTap();
                 onOpenSearch?.();
               }}
-              className="w-full h-9 px-3 flex items-center justify-between rounded-[10px] border border-[var(--border-default)] bg-[var(--bg-subtle)] text-[12px] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-all cursor-pointer"
+              className="w-full h-9 px-3 flex items-center justify-between rounded-[9px] border border-[var(--border-default)] bg-[var(--bg-canvas)] text-[12.5px] text-[var(--text-muted)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] transition-all cursor-pointer"
             >
               <span className="flex items-center gap-2">
                 <Search size={13} />
                 Quick find...
               </span>
-              <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded-[5px] bg-[var(--bg-surface)] border border-[var(--border-default)]">
+              <kbd className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[var(--bg-surface)] border border-[var(--border-default)]">
                 Ctrl+K
               </kbd>
             </button>
           </div>
 
-          <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-5">
+          <nav className="flex-1 overflow-y-auto px-3 py-2.5 space-y-4">
             {NAV_GROUPS.map((group) => (
-              <div key={group.title} className="space-y-1">
-                <div className="px-2.5 pb-1 text-[11.5px] font-semibold text-[var(--text-muted)]">
+              <div key={group.title} className="space-y-0.5">
+                <div className="px-2.5 pb-1 text-[10.5px] font-bold uppercase tracking-[0.09em] text-[var(--text-muted)]">
                   {group.title}
                 </div>
+                {group.title === 'STUDIO' && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      playTap();
+                      onSwitchNovel?.();
+                    }}
+                    className="w-full h-9 px-2.5 flex items-center gap-2.5 rounded-[9px] text-[13.5px] font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)]"
+                  >
+                    <Library size={16} strokeWidth={1.9} className="shrink-0 opacity-80" />
+                    <span className="truncate">Bookshelf</span>
+                  </button>
+                )}
                 {group.items.map((item) => {
                   const isActive = activeSection === item.id;
                   return (
@@ -216,28 +227,14 @@ export function AppShell({
                       key={item.id}
                       type="button"
                       onClick={() => handleNavClick(item.id)}
-                      className={`group w-full h-10 px-2.5 flex items-center gap-2.5 rounded-[10px] text-[14.5px] cursor-pointer transition-all duration-150 ${
+                      className={`w-full h-9 px-2.5 flex items-center gap-2.5 rounded-[9px] text-[13.5px] cursor-pointer transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-primary)] ${
                         isActive
-                          ? 'bg-[var(--bg-subtle)] text-[var(--text-primary)] font-semibold shadow-2xs border border-[var(--border-strong)]'
-                          : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)]/70 hover:text-[var(--text-primary)] border border-transparent'
+                          ? 'bg-[var(--accent-subtle)] text-[var(--accent-primary)] font-semibold'
+                          : 'text-[var(--text-secondary)] font-medium hover:bg-[var(--bg-subtle)]/70 hover:text-[var(--text-primary)]'
                       }`}
                     >
-                      <span
-                        style={{
-                          color: item.accent,
-                          backgroundColor: isActive ? 'var(--bg-surface)' : 'transparent',
-                        }}
-                        className="w-6 h-6 rounded-[7px] flex items-center justify-center shrink-0 transition-transform group-hover:scale-105"
-                      >
-                        {item.icon}
-                      </span>
+                      <span className="shrink-0">{item.icon}</span>
                       <span className="truncate flex-1 text-left">{item.label}</span>
-                      {isActive && (
-                        <span
-                          style={{ backgroundColor: item.accent }}
-                          className="w-1.5 h-1.5 rounded-full shrink-0"
-                        />
-                      )}
                     </button>
                   );
                 })}
@@ -245,20 +242,11 @@ export function AppShell({
             ))}
           </nav>
 
-          <div className="p-2.5 border-t border-[var(--border-default)] flex items-center justify-between gap-1">
-            <button
-              type="button"
-              onClick={() => {
-                playTap();
-                onSwitchNovel?.();
-              }}
-              title="Switch Novel"
-              className="h-8 px-2.5 flex items-center gap-1.5 rounded-[8px] text-[12px] font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)] cursor-pointer transition-colors"
-            >
-              <ArrowLeftRight size={13} />
-              <span>Bookshelf</span>
-            </button>
-            <div className="flex items-center gap-0.5">
+          <div className="p-3 border-t border-[var(--border-default)] flex items-center justify-between gap-1">
+            <span className="text-[11.5px] text-[var(--text-muted)] truncate px-1">
+              {novelTitle}
+            </span>
+            <div className="flex items-center gap-0.5 shrink-0">
               <button
                 type="button"
                 onClick={toggleSound}
@@ -275,7 +263,7 @@ export function AppShell({
                 title="Novel Settings"
                 className={`h-8 w-8 flex items-center justify-center rounded-[8px] cursor-pointer transition-colors ${
                   activeSection === 'settings'
-                    ? 'bg-[var(--bg-subtle)] text-[var(--accent-primary)] border border-[var(--border-strong)]'
+                    ? 'bg-[var(--accent-subtle)] text-[var(--accent-primary)]'
                     : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
                 }`}
               >
@@ -300,8 +288,8 @@ export function AppShell({
 
       {/* Main Content Canvas */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-14 px-7 flex items-center justify-between border-b border-[var(--border-default)] bg-[var(--bg-frosted)] backdrop-blur-md shrink-0 sticky top-0 z-10">
-          <div className="flex items-center gap-2.5 min-w-0">
+        <header className="h-13 px-6 flex items-center justify-between border-b border-[var(--border-default)] bg-[var(--bg-frosted)] backdrop-blur-md shrink-0 sticky top-0 z-10">
+          <div className="flex items-center gap-2 min-w-0">
             {!sidebarOpen && (
               <button
                 type="button"
@@ -313,21 +301,25 @@ export function AppShell({
                 <ChevronRight size={15} />
               </button>
             )}
-            <span className="text-[12px] font-medium text-[var(--text-muted)] hidden sm:inline truncate">
+            <button
+              type="button"
+              onClick={() => onSwitchNovel?.()}
+              className="text-[12.5px] font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] hidden sm:inline truncate cursor-pointer"
+            >
+              Bookshelf
+            </button>
+            <span className="text-[12px] text-[var(--text-muted)] hidden sm:inline">/</span>
+            <span className="text-[12.5px] font-medium text-[var(--text-muted)] hidden sm:inline truncate">
               {novelTitle}
             </span>
             <span className="text-[12px] text-[var(--text-muted)] hidden sm:inline">/</span>
-            <span
-              style={{ backgroundColor: headerAccent }}
-              className="w-2 h-2 rounded-full shrink-0"
-            />
-            <h1 className="font-editorial text-[20px] font-semibold text-[var(--text-primary)] m-0">
+            <h1 className="font-editorial text-[19px] font-semibold text-[var(--text-primary)] m-0">
               {headerTitle}
             </h1>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--bg-subtle)] text-[11px] font-medium text-[var(--text-secondary)]">
+            <span className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[var(--bg-subtle)] text-[11.5px] font-medium text-[var(--text-secondary)]">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--status-success)]" />
               Saved locally
             </span>
@@ -351,7 +343,7 @@ export function AppShell({
           </div>
         </header>
 
-        <main key={activeSection} className="flex-1 overflow-y-auto px-7 py-7 animate-fade-up">
+        <main key={activeSection} className="flex-1 overflow-y-auto px-6 md:px-8 py-6 animate-fade-up">
           {children}
         </main>
       </div>
@@ -362,8 +354,8 @@ export function AppShell({
           aria-label="Contextual inspector"
           className="w-[360px] shrink-0 flex flex-col border-l border-[var(--border-default)] bg-[var(--bg-surface)] animate-drawer-in"
         >
-          <div className="h-14 px-4 flex items-center justify-between border-b border-[var(--border-default)]">
-            <span className="text-[13px] font-semibold text-[var(--text-primary)]">
+          <div className="h-13 px-4 flex items-center justify-between border-b border-[var(--border-default)]">
+            <span className="text-[13.5px] font-semibold text-[var(--text-primary)]">
               {inspectorTitle}
             </span>
             <button
@@ -377,7 +369,7 @@ export function AppShell({
           </div>
           <div className="flex-1 overflow-y-auto p-4">
             {inspectorContent ?? (
-              <p className="text-[12.5px] text-[var(--text-muted)] m-0">
+              <p className="text-[13px] text-[var(--text-muted)] m-0">
                 Select an entity, rank, relationship, or document to inspect its details
                 and backlinks.
               </p>

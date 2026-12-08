@@ -81,3 +81,31 @@ export function getCoverPalette(id?: string, fallbackIndex = 0): CoverPalette {
   }
   return COVER_PALETTES[fallbackIndex % COVER_PALETTES.length];
 }
+
+const FALLBACK_COVERS = [
+  '/assets/covers/epic-fantasy.svg',
+  '/assets/covers/dark-fantasy.svg',
+  '/assets/covers/high-fantasy.svg',
+  '/assets/covers/scifi.svg',
+  '/assets/covers/adventure.svg',
+];
+
+export function getFallbackCoverUrl(genre?: string, fallbackIndex = 0): string {
+  const g = (genre ?? '').toLowerCase();
+  if (g.includes('dark') || g.includes('grim') || g.includes('horror') || g.includes('gothic')) {
+    return '/assets/covers/dark-fantasy.svg';
+  }
+  if (g.includes('sci') || g.includes('cyber') || g.includes('space') || g.includes('neon')) {
+    return '/assets/covers/scifi.svg';
+  }
+  if (g.includes('high') || g.includes('forest') || g.includes('fae') || g.includes('nature')) {
+    return '/assets/covers/high-fantasy.svg';
+  }
+  if (g.includes('adventure') || g.includes('pirate') || g.includes('sea') || g.includes('voyage')) {
+    return '/assets/covers/adventure.svg';
+  }
+  if (g.includes('epic') || g.includes('fantasy') || g.includes('progression')) {
+    return '/assets/covers/epic-fantasy.svg';
+  }
+  return FALLBACK_COVERS[fallbackIndex % FALLBACK_COVERS.length];
+}

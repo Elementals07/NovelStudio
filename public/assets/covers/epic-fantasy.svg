@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 480" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#2a2158"/>
+      <stop offset="42%" stop-color="#5b3de8"/>
+      <stop offset="72%" stop-color="#33265c"/>
+      <stop offset="100%" stop-color="#120e22"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="54%" cy="30%" r="46%">
+      <stop offset="0%" stop-color="#f4dd8f" stop-opacity="0.55"/>
+      <stop offset="42%" stop-color="#a58eff" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#2a2158" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ddd6fe" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#120e22" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="goldBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e7c25c" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#e7c25c" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="480" fill="url(#sky)"/>
+  <rect width="360" height="480" fill="url(#halo)"/>
+
+  <g fill="#f5eedd" fill-opacity="0.8">
+    <circle cx="56" cy="62" r="1.4"/><circle cx="112" cy="40" r="1"/>
+    <circle cx="292" cy="54" r="1.5"/><circle cx="318" cy="116" r="1.1"/>
+    <circle cx="80" cy="128" r="1.2"/><circle cx="244" cy="84" r="0.9"/>
+    <circle cx="150" cy="26" r="1"/><circle cx="330" cy="180" r="1"/>
+    <circle cx="36" cy="180" r="0.9"/><circle cx="270" cy="150" r="1.2"/>
+  </g>
+
+  <circle cx="205" cy="132" r="33" fill="#fbf3d2"/>
+  <circle cx="216" cy="122" r="6" fill="#e7d9a6" fill-opacity="0.5"/>
+
+  <!-- Dragon silhouette -->
+  <g fill="#120e22" opacity="0.82" transform="translate(58,58) scale(0.72)">
+    <path d="M150,96 C168,78 190,72 212,76 C226,64 244,58 262,56 C252,70 248,82 250,94 C270,92 288,100 302,114 C278,110 258,116 242,128 C254,140 258,154 254,170 C236,156 214,150 194,154 C178,168 158,178 138,180 C150,164 152,148 146,132 C128,136 110,136 94,132 C112,120 130,108 150,96 Z"/>
+  </g>
+
+  <!-- Floating citadel -->
+  <g transform="translate(108,150)">
+    <path d="M14,92 C30,128 48,144 70,172 C90,142 108,122 126,92 Z" fill="#17132e"/>
+    <path d="M20,92 L120,92 L112,72 L98,72 L98,52 L82,52 L82,26 L70,2 L58,26 L58,52 L42,52 L42,72 L26,72 Z" fill="#211b42"/>
+    <rect x="88" y="-14" width="2" height="20" fill="#8a6318"/>
+    <path d="M90,-14 L114,-8 L90,-1 Z" fill="#c9a43c" fill-opacity="0.9"/>
+    <g fill="#ffe6a6">
+      <rect x="67" y="40" width="6" height="9" rx="1" fill-opacity="0.88"/>
+      <rect x="50" y="62" width="4" height="7" rx="1" fill-opacity="0.68"/>
+      <rect x="87" y="62" width="4" height="7" rx="1" fill-opacity="0.68"/>
+      <rect x="67" y="62" width="4" height="7" rx="1" fill-opacity="0.75"/>
+      <rect x="30" y="80" width="4" height="6" rx="1" fill-opacity="0.5"/>
+      <rect x="106" y="80" width="4" height="6" rx="1" fill-opacity="0.5"/>
+    </g>
+  </g>
+
+  <path d="M0,318 C74,266 136,296 206,250 C266,220 316,246 360,282 L360,480 L0,480 Z" fill="#241d47" fill-opacity="0.85"/>
+  <ellipse cx="180" cy="312" rx="224" ry="40" fill="url(#mist)"/>
+  <path d="M0,362 C96,320 176,356 256,326 C312,306 336,326 360,342 L360,480 L0,480 Z" fill="#15112b"/>
+  <path d="M0,416 C120,396 240,412 360,390 L360,480 L0,480 Z" fill="#0d0a1a"/>
+
+  <!-- Gold title-safe frame -->
+  <rect x="12" y="12" width="336" height="456" fill="none" stroke="#e7c25c" stroke-opacity="0.34" stroke-width="1.5"/>
+  <rect x="18" y="18" width="324" height="444" fill="none" stroke="#e7c25c" stroke-opacity="0.14" stroke-width="1"/>
+  <rect x="18" y="18" width="324" height="90" fill="url(#goldBand)"/>
+  <g fill="#e7c25c" fill-opacity="0.8">
+    <circle cx="12" cy="12" r="2.2"/><circle cx="348" cy="12" r="2.2"/>
+    <circle cx="12" cy="468" r="2.2"/><circle cx="348" cy="468" r="2.2"/>
+  </g>
+</svg>
